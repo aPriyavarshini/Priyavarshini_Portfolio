@@ -1,4 +1,3 @@
-# Priyavarshini_Portfolio
 # Priyavarshini A | Portfolio
 
 Personal portfolio website showcasing my skills, projects, experience, and certifications.
@@ -18,6 +17,9 @@ Personal portfolio website showcasing my skills, projects, experience, and certi
 ```
 ├── index.html    # Main page
 ├── images/       # Project screenshots
+      |--phishguard.png
+      |--sentinel-campus.png
+      |--stock-dashboard.png
 └── Code.gs       # Google Apps Script backend for the contact form
 ```
 
