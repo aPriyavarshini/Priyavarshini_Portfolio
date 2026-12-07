@@ -6,21 +6,17 @@ Personal portfolio website showcasing my skills, projects, experience, and certi
 
 ## Tech Stack
 
-. HTML5 
-· CSS3 
-· JavaScript 
-· Google Apps Script 
-· Vercel
+HTML5 · CSS3 · JavaScript · Google Apps Script · Vercel
 
 ## Project Structure
 
 ```
-├── index.html    # Main page
-├── images/       # Project screenshots
+├── index.html                   # Main page
+├── images/                      # Project screenshots
       |--phishguard.png
       |--sentinel-campus.png
       |--stock-dashboard.png
-└── Code.gs       # Google Apps Script backend for the contact form
+└── Code.gs                      # Google Apps Script backend for the contact form
 ```
 
 ## Contact
