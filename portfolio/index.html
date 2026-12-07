@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>✦ Priyavarshini ✦</title>
+<meta name="description" content="Priyavarshini A - Front-End Developer, UI/UX Designer and AI & Data Analytics enthusiast." />
+<style>
+  :root {
+    --bg: #0a0f1e;
+    --bg-2: #0f1629;
+    --card: #111a30;
+    --border: #1f2c4a;
+    --text: #e6edf8;
+    --muted: #8b9bb8;
+    --accent: #3aa8ff;
+    --accent-2: #6ee7ff;
+    --accent-glow: rgba(58, 168, 255, 0.25);
+    --success: #34d399;
+    --danger: #f87171;
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+  body {
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+  .container { width: min(1200px, 92%); margin: 0 auto; }
+  section { padding: 90px 0; position: relative; }
+  .section-title { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 700; margin-bottom: 8px; }
+  .section-sub { color: var(--muted); margin-bottom: 40px; }
+  .eyebrow {
+    display: inline-block; font-size: 0.75rem; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--accent-2); margin-bottom: 12px;
+  }
+  .icon { width: 22px; height: 22px; stroke: var(--accent); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .icon-box {
+    width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center;
+    background: rgba(58, 168, 255, 0.08); border: 1px solid var(--border);
+  }
+  .pill {
+    display: inline-block; font-size: 0.8rem; padding: 6px 12px; border-radius: 999px;
+    border: 1px solid var(--border); background: rgba(58, 168, 255, 0.06); color: var(--text);
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px; padding: 12px 22px;
+    border-radius: 10px; font-weight: 600; font-size: 0.95rem; cursor: pointer;
+    border: 1px solid transparent; transition: transform .2s, box-shadow .2s, background .2s;
+  }
+  .btn-primary { background: linear-gradient(135deg, var(--accent), #2563eb); color: #fff; box-shadow: 0 8px 24px var(--accent-glow); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 30px var(--accent-glow); }
+  .btn-ghost { border-color: var(--border); color: var(--text); background: transparent; }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent-2); }
+  .btn:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+
+  /* ---------- Header ---------- */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(10, 15, 30, 0.82); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav { height: 80px; display: flex; align-items: center; justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; }
+  .brand .logo {
+    width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--accent), #2563eb); color: #fff; font-size: 0.95rem;
+  }
+  .brand small { display: block; font-weight: 400; color: var(--muted); font-size: 0.78rem; }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a { color: var(--muted); font-size: 0.92rem; transition: color .2s; }
+  .nav-links a:hover { color: var(--accent-2); }
+  .menu-toggle { display: none; background: none; border: none; color: var(--text); font-size: 1.6rem; cursor: pointer; }
+
+  /* ---------- Hero ---------- */
+  .hero { padding-top: 150px; padding-bottom: 80px; background: radial-gradient(ellipse at top right, rgba(58,168,255,.15), transparent 60%); }
+  .badge {
+    display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px; border-radius: 999px;
+    border: 1px solid rgba(52, 211, 153, .35); background: rgba(52, 211, 153, .08);
+    color: var(--success); font-size: 0.82rem; margin-bottom: 26px;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); box-shadow: 0 0 10px var(--success); }
+  .hero h1 { font-size: clamp(2.4rem, 5vw, 3.8rem); line-height: 1.1; font-weight: 800; margin-bottom: 14px; }
+  .hero h1 span { background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero h2 { font-size: clamp(1.2rem, 2.2vw, 1.6rem); font-weight: 600; margin-bottom: 18px; max-width: 880px; }
+  .hero p.desc { color: var(--muted); max-width: 760px; margin-bottom: 30px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 36px; }
+  .meta-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; margin-bottom: 30px; }
+  .meta-item .label { font-size: 0.72rem; letter-spacing: .12em; color: var(--muted); text-transform: uppercase; }
+  .meta-item .value { font-weight: 500; margin-top: 4px; }
+  .social { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .social span { color: var(--muted); font-size: 0.9rem; margin-right: 6px; }
+  .social a {
+    width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--border);
+    display: grid; place-items: center; transition: border-color .2s, transform .2s;
+  }
+  .social a:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .social a svg { width: 18px; height: 18px; fill: var(--text); }
+
+  /* ---------- About ---------- */
+  .about-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 10px; }
+  .about-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 28px; transition: transform .25s, border-color .25s;
+  }
+  .about-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+  .about-card h3 { font-size: 1.1rem; margin: 18px 0 8px; }
+  .about-card p { color: var(--muted); font-size: 0.95rem; }
+
+  /* ---------- Toolkit ---------- */
+  .toolkit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .tool-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px; }
+  .tool-head { display: flex; gap: 14px; align-items: center; margin-bottom: 14px; }
+  .tool-head h3 { font-size: 1.05rem; }
+  .tool-head small { color: var(--muted); font-size: 0.82rem; }
+  .tool-desc { color: var(--muted); font-size: 0.92rem; margin-bottom: 16px; }
+  .tool-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  /* ---------- Projects ---------- */
+  .project {
+    display: grid; grid-template-columns: 1.1fr 1fr; gap: 50px; align-items: center;
+    background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+    padding: 34px; margin-bottom: 36px; overflow: hidden;
+  }
+  .project.reverse { grid-template-columns: 1fr 1.1fr; }
+  .project.reverse .thumb { order: 2; }
+  .thumb {
+    border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border);
+    background: var(--bg-2); box-shadow: 0 20px 50px rgba(0,0,0,.35);
+  }
+  .thumb img { width: 100%; height: auto; object-fit: cover; }
+  .project-tag { font-size: 0.75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-2); margin-bottom: 8px; }
+  .project h3 { font-size: 1.7rem; margin-bottom: 14px; }
+  .project .summary { color: var(--muted); margin-bottom: 18px; }
+  .project h4 { font-size: 0.8rem; letter-spacing: .12em; color: var(--accent); margin: 18px 0 10px; text-transform: uppercase; }
+  .project ul { list-style: none; color: var(--muted); font-size: 0.93rem; }
+  .project ul li { position: relative; padding-left: 20px; margin-bottom: 6px; }
+  .project ul li::before { content: ""; position: absolute; left: 0; top: 9px; width: 8px; height: 8px; border-radius: 2px; background: var(--accent); }
+  .contrib {
+    background: rgba(58,168,255,.06); border-left: 3px solid var(--accent);
+    border-radius: 8px; padding: 14px 16px; margin: 18px 0; font-size: 0.93rem; color: var(--muted);
+  }
+  .contrib strong { color: var(--text); display: block; margin-bottom: 4px; }
+  .stack { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .view-all { text-align: center; margin-top: 10px; }
+
+  /* ---------- Experience / Education timeline ---------- */
+  .timeline { position: relative; display: grid; gap: 22px; padding-left: 0; }
+  .t-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 26px 28px; display: grid; grid-template-columns: 56px 1fr; gap: 20px;
+  }
+  .t-card .icon-box { width: 56px; height: 56px; }
+  .t-top { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: flex-start; margin-bottom: 6px; }
+  .t-top h3 { font-size: 1.15rem; }
+  .t-org { color: var(--accent-2); font-size: 0.95rem; }
+  .t-date { font-size: 0.82rem; color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; white-space: nowrap; }
+  .t-desc { color: var(--muted); font-size: 0.95rem; margin: 10px 0 12px; }
+  .t-extra { color: var(--muted); font-size: 0.9rem; margin-top: 6px; }
+  .section-head-row { margin-bottom: 40px; }
+  .sub-title { font-size: 1.3rem; font-weight: 600; margin: 40px 0 18px; color: var(--accent-2); }
+  .mini-list { display: flex; flex-direction: column; gap: 14px; }
+  .mini-item {
+    display: flex; align-items: center; gap: 16px; padding: 18px 22px;
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+  }
+
+  /* ---------- Certifications ---------- */
+  .cert-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .cert {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 26px; transition: transform .25s, border-color .25s;
+  }
+  .cert:hover { transform: translateY(-4px); border-color: var(--accent); }
+  .cert .cat { font-size: 0.72rem; letter-spacing: .14em; color: var(--accent-2); text-transform: uppercase; margin: 16px 0 6px; }
+  .cert h3 { font-size: 1.15rem; margin-bottom: 4px; }
+  .cert .org { color: var(--muted); font-size: 0.9rem; margin-bottom: 8px; }
+  .cert p { color: var(--muted); font-size: 0.92rem; }
+
+  /* ---------- About Interests ---------- */
+  .interest-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .interest {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px;
+  }
+  .interest h3 { font-size: 1.1rem; margin: 18px 0 10px; }
+  .interest p { color: var(--muted); font-size: 0.93rem; }
+
+  /* ---------- Contact ---------- */
+  .contact-wrap { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 50px; align-items: start; }
+  .contact-left h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); line-height: 1.2; margin-bottom: 16px; }
+  .contact-left p { color: var(--muted); margin-bottom: 14px; }
+  .info-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; margin: 26px 0; display: grid; gap: 18px; }
+  .info-row { display: flex; gap: 16px; align-items: center; }
+  .info-row .lbl { font-size: 0.72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .info-row .val { font-size: 0.95rem; word-break: break-all; }
+  .open-note {
+    display: flex; gap: 12px; align-items: center; padding: 16px 20px; border-radius: var(--radius);
+    background: rgba(52,211,153,.07); border: 1px solid rgba(52,211,153,.3); color: var(--success); font-size: 0.93rem;
+  }
+  .form-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 36px;
+    box-shadow: 0 25px 60px rgba(0,0,0,.35);
+  }
+  .form-card h3 { font-size: 1.5rem; margin-bottom: 6px; }
+  .form-card > p { color: var(--muted); margin-bottom: 26px; }
+  .field { margin-bottom: 20px; }
+  .field label { display: block; font-size: 0.9rem; margin-bottom: 8px; color: var(--text); }
+  .field label span { color: var(--accent-2); }
+  .field input {
+    width: 100%; padding: 14px 16px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--bg-2); color: var(--text); font: inherit; outline: none; transition: border-color .2s, box-shadow .2s;
+  }
+  .field input::placeholder { color: #55647f; }
+  .field input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-glow); }
+  .form-status { margin-top: 16px; font-size: 0.93rem; min-height: 22px; }
+  .form-status.ok { color: var(--success); }
+  .form-status.err { color: var(--danger); }
+
+  /* ---------- Footer ---------- */
+  footer { border-top: 1px solid var(--border); padding: 60px 0 30px; background: var(--bg-2); }
+  .footer-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+  .footer-brand p { color: var(--muted); margin: 14px 0; max-width: 380px; font-size: 0.93rem; }
+  .footer-grid h4 { font-size: 0.75rem; letter-spacing: .14em; color: var(--muted); text-transform: uppercase; margin-bottom: 16px; }
+  .footer-links { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; }
+  .footer-links a { color: var(--muted); font-size: 0.93rem; transition: color .2s; }
+  .footer-links a:hover { color: var(--accent-2); }
+  .footer-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-top: 24px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 960px) {
+    .nav-links { display: none; position: absolute; top: 80px; left: 0; right: 0; flex-direction: column; background: var(--bg-2); padding: 20px 5%; border-bottom: 1px solid var(--border); gap: 16px; }
+    .nav-links.open { display: flex; }
+    .menu-toggle { display: block; }
+    .about-grid, .toolkit-grid, .interest-grid, .cert-grid { grid-template-columns: 1fr 1fr; }
+    .project, .project.reverse { grid-template-columns: 1fr; }
+    .project.reverse .thumb { order: 0; }
+    .contact-wrap, .footer-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    section { padding: 64px 0; }
+    .about-grid, .toolkit-grid, .interest-grid, .cert-grid { grid-template-columns: 1fr; }
+    .project { padding: 22px; }
+    .t-card { grid-template-columns: 1fr; }
+    .form-card { padding: 24px; }
+    .btn { width: 100%; justify-content: center; }
+    .cta-row { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== HEADER ===================== -->
+<header>
+  <div class="container nav">
+    <a href="#home" class="brand">
+      <div class="logo">PA</div>
+      <div>Priyavarshini A<small>Software Engineer</small></div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">&#9776;</button>
+  </div>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="home">
+  <div class="container">
+    <div style="display: flex; justify-content: flex-end; width: 100%;">
+  <div class="badge"><span class="dot"></span> Available for opportunities</div>
+</div>
+<center>
+    <h1>Hi, I'm <span>Priyavarshini A.</span></h1>
+    <h2>I Build Smart, User-Friendly Digital Experiences That Solve Real-World Problems.</h2>
+    <p class="desc">I'm an Information Technology undergraduate | Software Engineer | AI & Data Analytics Enthusiast at R.M.K. Engineering College. I'm passionate about designing intuitive interfaces, developing responsive web applications, and exploring AI-driven solutions. Through hands-on projects, internships at Infosys Springboard, InternPe, and Codtech IT Solutions, and my role as a Technical Member of Google Developer Group (GDG), I continuously enhance my technical skills, problem-solving abilities, and collaborative mindset.</p>
+    <div class="cta-row" style="display: flex; justify-content: center; align-items: center; gap: 16px; flex-wrap: wrap;">
+        <a href="#projects" class="btn btn-primary">Explore Work &rarr;</a>
+        <a href="#contact" class="btn btn-ghost">Let's Connect</a>
+    </div>
+
+    
+
+    <div class="meta-row">
+      <div class="meta-item">
+        <div class="label">Location</div>
+        <div class="value">Chennai, Tamil Nadu, India</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Role</div>
+        <div class="value">Software Engineer | Front-End Developer | UI/UX &amp; AI Enthusiast</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Availability</div>
+        <div class="value">Open to Full-Time &amp; Entry-Level Opportunities</div>
+      </div>
+    </div>
+</center>
+    <div class="social" style="display: flex; justify-content: center; align-items: center; gap: 16px; width: 100%;">
+        <span>Connect:</span>
+            <a href="https://www.linkedin.com/in/a-priyavarshini/" target="_blank" rel="noopener" aria-label="LinkedIn" style="display: inline-flex; width: auto;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="#0077b5" style="width: 24px; height: 24px; max-width: 24px;">
+                    <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.12 2.06 2.06 0 010 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/>
+                </svg>
+            </a>
+            <a href="https://github.com/aPriyavarshini" target="_blank" rel="noopener" aria-label="GitHub" style="display: inline-flex; width: auto;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="#0077b5" style="width: 24px; height: 24px; max-width: 24px;">
+                <path d="M12 .5C5.37.5 0 5.87 0 12.5c0 5.3 3.44 9.8 8.2 11.39.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 016 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.49 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.21.7.82.58A12 12 0 0024 12.5C24 5.87 18.63.5 12 .5z"/>
+                </svg>
+            </a>
+            <a href="mailto:priyavarshinialagesan19@gmail.com" aria-label="Email" style="display: inline-flex; width: auto;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="#0077b5" style="width: 24px; height: 24px; max-width: 24px;">
+                <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                </svg>
+            </a>
+            
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ABOUT ===================== -->
+<section id="about">
+  <div class="container">
+    
+    <h2 class="section-title">More Than Just Code.</h2>
+    <p class="section-sub">A Passion for Creating Meaningful Digital Solutions.</p>
+    <p>
+        I'm an enthusiastic Information Technology undergraduate at R.M.K. Engineering College, passionate about building user-friendly web applications and exploring innovative technologies. My journey in technology has strengthened my interests in front-end development, UI/UX design, artificial intelligence, and data analytics.
+    </p>
+    <br>
+    <p>
+        Beyond academics, I've gained practical exposure through internships at Infosys Springboard, InternPe, and Codtech IT Solutions. As a technical member of the Google Developer Group at my college, I enjoy participating in technical activities, collaborating with peers, and expanding my knowledge of emerging technologies.
+    </p>
+    <br>
+      <div class="about-grid">
+      <div class="about-card">
+        <div class="icon-box">
+          <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+        </div>
+        <h3>Front-End Development</h3>
+        <p>Building responsive, interactive web applications using HTML, CSS, JavaScript, and React.js.</p>
+      </div>
+      <div class="about-card">
+        <div class="icon-box">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>
+        </div>
+        <h3>UI/UX Design</h3>
+        <p>Designing intuitive, accessible, and visually engaging interfaces focused on user experience.</p>
+      </div>
+      <div class="about-card">
+        <div class="icon-box">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M3 20V10M9 20V4M15 20v-7M21 20H3"/></svg>
+        </div>
+        <h3>AI &amp; Data Analytics</h3>
+        <p>Exploring machine learning solutions, data visualization, and analytical dashboards using Python, Tableau, and Power BI.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SKILLS ===================== -->
+<section id="skills">
+  <div class="container">
+    <span class="eyebrow">Skills</span>
+    <h2 class="section-title">My Technical Skills</h2>
+    <p class="section-sub">Technologies I Use to Bring Ideas to Life.</p>
+    <div class="toolkit-grid">
+
+      <div class="tool-card">
+        <div class="tool-head">
+          <div class="icon-box"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div>
+          <div><h3>Programming Languages</h3><small>Core Languages</small></div>
+        </div>
+        <p class="tool-desc">Applying programming concepts, logical thinking, and problem-solving skills to develop practical solutions.</p>
+        <div class="tool-tags">
+            <span class="pill">&bull; Python</span>
+            <span class="pill">&bull; Java</span>
+            <span class="pill">&bull; SQL</span>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-head">
+          <div class="icon-box"><svg class="icon" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></div>
+          <div><h3>Frontend Development</h3><small>User-Centric Web Development</small></div>
+        </div>
+        <p class="tool-desc">Building responsive, interactive, and visually engaging web applications with a focus on usability.</p>
+        <div class="tool-tags">
+            <span class="pill">&bull; HTML5</span>
+            <span class="pill">&bull; CSS3</span>
+            <span class="pill">&bull; JavaScript</span>
+            <span class="pill">&bull; React.js</span>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-head">
+          <div class="icon-box"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h16v4H4zM4 14h16v4H4z"/></svg></div>
+          <div><h3>Backend Development</h3><small>Server &amp; API Integration</small></div>
+        </div>
+        <p class="tool-desc">Developing application logic, integrating APIs, and connecting front-end interfaces with backend services.</p>
+        <div class="tool-tags">
+            <span class="pill">&bull; Python</span>
+            <span class="pill">&bull; REST API Integration</span>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-head">
+          <div class="icon-box"><svg class="icon" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/></svg></div>
+          <div><h3>Database Systems</h3><small>Data Storage &amp; Management</small></div>
+        </div>
+        <p class="tool-desc">Managing structured data, writing SQL queries, and working with relational databases.</p>
+        <div class="tool-tags">
+            <span class="pill">&bull; Database</span>
+            <span class="pill">&bull; MySQL Workbench</span>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-head">
+          <div class="icon-box"><svg class="icon" viewBox="0 0 24 24"><path d="M3 20V10M9 20V4M15 20v-7M21 20H3"/></svg></div>
+          <div><h3>Data Analytics &amp; Visualization</h3><small>Data-Driven Insights</small></div>
+        </div>
+        <p class="tool-desc">Analyzing datasets, creating interactive dashboards, and transforming data into meaningful insights.</p>
+        <div class="tool-tags">
+            <span class="pill">&bull; Data Visualization</span>
+            <span class="pill">&bull; Tableau</span>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-head">
+          <div class="icon-box"><svg class="icon" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="12" r="2"/><path d="M6 8v8M8 6.5l8 4.5"/></svg></div>
+          <div><h3>Developer Tools &amp; Workflow</h3><small>Development Essentials</small></div>
+        </div>
+        <p class="tool-desc">Using version control and development tools to maintain organized, efficient, and collaborative workflows.</p>
+        <div class="tool-tags">
+            <span class="pill">&bull; Git</span>
+            <span class="pill">&bull; VS Code</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PROJECTS ===================== -->
+<section id="projects">
+  <div class="container">
+    <span class="eyebrow">Projects</span>
+    <h2 class="section-title">Things I've Built</h2>
+    <p class="section-sub">Turning Ideas Into Impact, One Project at a Time.</p>
+
+    <!-- Project 1 -->
+    <article class="project">
+        
+      <div class="thumb">
+        <div class="project-tag"><center>AI &amp; Cybersecurity</center></div>
+        
+        <img src="images/phishguard.png" alt="PhishGuard AI phishing detection dashboard preview" />
+      </div>
+      <div>
+        
+        <h3>PhishGuard AI</h3>
+        <p class="summary">An intelligent phishing detection web application that uses machine learning to identify potentially malicious websites and enhance online user safety through a simple, responsive, and user-friendly interface.</p>
+        <h4>Key Highlights</h4>
+        <ul>
+          <li>Developed a machine learning-based phishing detection web application.</li>
+          <li>Built a responsive interface for real-time URL analysis.</li>
+          <li>Implemented malicious website identification to improve online safety.</li>
+          <li>Focused on usability and an intuitive user experience.</li>
+        </ul>
+        <div class="contrib">
+          <strong>My Contribution:</strong>
+          Developed a phishing detection application combining machine learning functionality with a responsive web interface to address real-world cybersecurity challenges.
+        </div>
+        <div class="stack">
+          <span class="pill">&bull; Machine Learning</span>
+          <span class="pill">&bull; Web Development</span>
+          <span class="pill">&bull; URL Analysis</span>
+          <span class="pill">&bull; Cybersecurity</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- Project 2 -->
+    <article class="project reverse">
+      <div>
+        <h3>AI-Driven Stock Forecasting Dashboard</h3>
+        <p class="summary">An interactive stock forecasting application that uses time-series machine learning to predict stock trends and present financial data through visual dashboards.</p>
+        <h4>Key Highlights</h4>
+        <ul>
+          <li>Developed a stock prediction system using time-series machine learning.</li>
+          <li>Created an interactive dashboard for data visualization.</li>
+          <li>Integrated a Python backend with the front-end interface.</li>
+          <li>Presented stock forecasting results through visual insights.</li>
+        </ul>
+        <div class="contrib">
+          <strong>My Contribution:</strong>
+          Developed the stock forecasting system, integrated machine learning functionality, and built an interactive dashboard for visualizing prediction results.
+        </div>
+        <div class="stack">
+          <span class="pill">&bull; Python</span>
+          <span class="pill">&bull; Machine Learning</span>
+          <span class="pill">&bull; Time-Series Forecasting</span>
+          <span class="pill">&bull; Data Visualization</span>
+        </div>
+      </div>
+      <div class="thumb">
+        <div class="project-tag"><center>AI &amp; Data Analytics</center></div>
+        
+        <img src="images/stock-dashboard.png" alt="AI-driven stock forecasting dashboard preview" />
+      </div>
+    </article>
+
+    <!-- Project 3 -->
+    <article class="project">
+      <div class="thumb">
+        <div class="project-tag"><center>Web Development &amp; Campus Safety</center></div>
+        
+        
+        <img src="images/sentinel-campus.png" alt="Sentinel Campus safety command center preview" />
+      </div>
+      <div>
+        <h3>Sentinel Campus</h3>
+        <p class="summary">A web-based campus safety reporting platform that enables students to anonymously report safety concerns and helps administrators identify potential risks.</p>
+        <h4>Key Highlights</h4>
+        <ul>
+          <li>Designed an anonymous student safety reporting system.</li>
+          <li>Implemented risk-based incident categorization.</li>
+          <li>Developed administrative dashboards for monitoring reported incidents.</li>
+          <li>Identified unsafe campus patterns to support preventive action planning.</li>
+        </ul>
+        <div class="contrib">
+          <strong>My Contribution:</strong>
+          Designed and developed a web-based safety reporting system with anonymous reporting, risk categorization, and administrative monitoring features.
+        </div>
+        <div class="stack">
+          <span class="pill">&bull; Web Development</span>
+          <span class="pill">&bull; UI/UX Design</span>
+          <span class="pill">&bull; Risk Categorization</span>
+          <span class="pill">&bull; Admin Dashboard</span>
+        </div>
+      </div>
+    </article>
+
+    <div class="view-all">
+      <a href="#projects" class="btn btn-ghost">View All Projects &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== EXPERIENCE ===================== -->
+<section id="experience">
+  <div class="container">
+    <span class="eyebrow">Experience</span>
+    <h2 class="section-title">Learning Beyond the Classroom</h2>
+    <p class="section-sub">Where Knowledge Meets Real-World Experience.</p>
+    <p class="section-sub" style="max-width:820px;margin-top:-20px">Through internships and hands-on projects, I've transformed academic knowledge into practical skills, strengthening my technical expertise, problem-solving abilities, and user-centric approach.</p>
+
+    <div class="timeline">
+
+      <div class="t-card">
+        <div class="icon-box">
+          <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+        </div>
+        <div>
+          <div class="t-top">
+            <div><h3>Infosys Springboard - Virtual Intern</h3><div class="t-org">Virtual Internship 6.0 | Industry Learning</div></div>
+            <span class="t-date">Feb 2026 – Apr 2026</span>
+          </div>
+          <p class="t-desc">Gained practical exposure to industry-relevant technologies through structured learning and guided projects.</p>
+          <div class="stack">
+            <span class="pill">&bull; Virtual Internship 6.0</span>
+            <span class="pill">&bull; Problem Solving</span>
+            <span class="pill">&bull; Machine Learning</span>
+          </div>
+         </div>
+      </div>
+
+      <div class="t-card">
+        <div class="icon-box">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>
+        </div>
+        <div>
+          <div class="t-top">
+            <div><h3>Web Development Intern</h3><div class="t-org">Codtech IT Solutions | Web Development | API Integration</div></div>
+            <span class="t-date">Jun 2024 – Jul 2024</span>
+          </div>
+          <p class="t-desc">Developed a responsive weather application integrating OpenWeatherMap API for real-time weather updates.</p>
+          <div class="stack">
+            <span class="pill">&bull; Web Development</span>
+            <span class="pill">&bull; API Integration</span></div>
+        </div>
+      </div>
+
+      <div class="t-card">
+        <div class="icon-box">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        </div>
+        <div>
+          <div class="t-top">
+            <div><h3>UI/UX &amp; Front-End Development Intern</h3><div class="t-org">InternPe | Designing</div></div>
+            <span class="t-date">Jun 2024 – Jul 2024</span>
+          </div>
+          <p class="t-desc">Explored user-centric interface design and front-end development to create intuitive digital experiences.</p>
+          <div class="stack">
+            <span class="pill">&bull; UI/UX Design</span>
+            <span class="pill">&bull; Front-End</span>
+          </div>
+        </div>
+      </div>
+
+      
+
+
+    <h3 class="sub-title">Virtual Industry Experience</h3>
+    
+      <div class="t-card">
+        <div class="icon-box">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M3 20V10M9 20V4M15 20v-7M21 20H3"/></svg>
+        </div>
+        <div>
+          <div class="t-top">
+            <div><h3>Data Analytics Job Simulation</h3><div class="t-org">Deloitte | Forage</div></div>
+            <span class="t-date">June 2026</span>
+          </div>
+          <p class="t-desc">Analyzed datasets and created interactive dashboards to transform data into meaningful business insights.</p>
+          <div class="stack">
+            <span class="pill">&bull; Tableau</span>
+            <span class="pill">&bull; Excel</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="t-card">
+        <div class="icon-box">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>
+        </div>
+        <div>
+          <div class="t-top">
+            <div><h3>GenAI-Powered Data Analytics Job Simulation</h3><div class="t-org">TATA | Forage</div></div>
+            <span class="t-date">June 2026</span>
+          </div>
+          <p class="t-desc">Explored AI-driven data analysis, model planning, and strategic recommendations to support business decision-making.</p>
+          <div class="stack">
+            <span class="pill">&bull; GenAI</span>
+            <span class="pill">&bull; Data Analytics</span>
+          </div>
+        </div>
+      </div>
+     
+
+    </div>
+
+    <h3 class="sub-title">Certifications</h3>
+    <div class="cert-grid">
+      <div class="cert">
+        <div class="icon-box"><svg class="icon" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></div>
+        <div class="cat">Programming</div>
+        <h3>Java Fundamentals</h3>
+        <div class="org">Infosys Springboard</div>
+        <p>Java programming and problem-solving concepts.</p>
+      </div>
+      <div class="cert">
+        <div class="icon-box"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></div>
+        <div class="cat">Artificial Intelligence</div>
+        <h3>Applied AI</h3>
+        <div class="org">Infosys Springboard</div>
+        <p>AI concepts and practical applications.</p>
+      </div>
+      <div class="cert">
+        <div class="icon-box"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div>
+        <div class="cat">Front-End Development</div>
+        <h3>Front-End Web Developer</h3>
+        <div class="org">Infosys Springboard</div>
+        <p>Responsive and user-centric web development.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== EDUCATION ===================== -->
+<section id="education">
+  <div class="container">
+    <span class="eyebrow">Education</span>
+    <h2 class="section-title">My Academic Journey</h2>
+    <br>
+    <div class="timeline">
+      <div class="t-card">
+        <div class="icon-box">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5-10-5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg>
+        </div>
+        <div>
+          <div class="t-top">
+            <div><h3>B.Tech – Information Technology</h3><div class="t-org">R.M.K. Engineering College</div></div>
+            <span class="t-date">2023 - 2027 | Pursuing</span>
+          </div>
+          <div class="t-extra">CGPA: 8.42 / 10</div>
+          <div class="t-extra">Technical Member - Google Developer Group</div>
+        </div>
+      </div>
+
+      <div class="t-card">
+        <div class="icon-box">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M3 10l9-5 9 5M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/></svg>
+        </div>
+        <div>
+          <div class="t-top">
+            <div><h3>Higher Secondary Education (HSC)</h3><div class="t-org">K.B.C Govt Girls Hr. Sec. School</div></div>
+            <span class="t-date">2022 - 2023</span>
+          </div>
+          <div class="t-extra">Percentage: 89.5%</div>
+        </div>
+      </div>
+    </div>
+</div>
+</section>
+
+
+
+<!-- ===================== CONTACT ===================== -->
+<section id="contact">
+  <div class="container contact-wrap">
+    <div class="contact-left">
+      <span class="eyebrow">Contact</span>
+      <h2>Let's Build Something Meaningful Together.</h2>
+      <p>Open to new opportunities, meaningful collaborations, and continuous learning.</p>
+      <p>I'm always open to meaningful conversations and exciting opportunities.</p>
+
+      <div class="info-card">
+        <div class="info-row">
+          <div class="icon-box"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+          <div><div class="lbl">Email</div><div class="val">priyavarshinialagesan19@gmail.com</div></div>
+        </div>
+        <div class="info-row">
+          <div class="icon-box"><svg class="icon" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+          <div><div class="lbl">Location</div><div class="val">Chennai, Tamil Nadu, India</div></div>
+        </div>
+        <div class="info-row">
+          <div class="icon-box"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 00-4 0"/></svg></div>
+          <div><div class="lbl">LinkedIn</div><div class="val"><a href="https://www.linkedin.com/in/a-priyavarshini/" target="_blank" rel="noopener">linkedin.com/in/a-priyavarshini</a></div></div>
+        </div>
+        <div class="info-row">
+          <div class="icon-box"><svg class="icon" viewBox="0 0 24 24"><path d="M9 18c-4 1.5-4-2-6-2m12 4v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 00-1.3-3.2 4.2 4.2 0 00-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 00-6 0C6.8 3.8 5.8 4.1 5.8 4.1a4.2 4.2 0 00-.1 3.2A4.6 4.6 0 004.4 10.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></div>
+          <div><div class="lbl">GitHub</div><div class="val"><a href="https://github.com/aPriyavarshini" target="_blank" rel="noopener">github.com/aPriyavarshini</a></div></div>
+        </div>
+      </div>
+
+      <div class="open-note">
+        <span class="dot"></span> Open to opportunities and collaborations.
+      </div>
+    </div>
+
+    <div class="form-card">
+      <h3>Send a Message</h3>
+      <p>Have an opportunity or idea in mind? Let's start a conversation.</p>
+
+      <form id="contactForm" novalidate>
+        <div class="field">
+          <label for="name">Full Name <span>*</span></label>
+          <input type="text" id="name" name="name" placeholder="Enter your name" required />
+        </div>
+        <div class="field">
+          <label for="email">Email Address <span>*</span></label>
+          <input type="email" id="email" name="email" placeholder="Enter your email" required />
+        </div>
+        <div class="field">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" />
+        </div>
+        <button type="submit" class="btn btn-primary" id="submitBtn">Submit &rarr;</button>
+        <div class="form-status" id="formStatus" role="status"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="brand">
+          <div class="logo">PV</div>
+          <div>Priyavarshini A</div>
+        </a>
+        <p>Creating user-centric digital experiences, solving real-world problems, and growing through continuous learning.</p>
+        <a href="#contact" class="btn btn-ghost" style="padding:10px 16px;font-size:.88rem">Have an opportunity? Let's Connect &rarr;</a>
+      </div>
+      <div>
+        <h4>Quick Navigation</h4>
+        <div class="footer-links">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#education">Education</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+      <div>
+        <h4>Professional Profiles</h4>
+        <div class="footer-links">
+            <div style="display: flex; flex-direction: row; align-items: center; gap: 18px; width: fit-content;">
+                <a href="https://www.linkedin.com/in/a-priyavarshini/" target="_blank" rel="noopener" aria-label="LinkedIn" style="display: inline-flex; width: auto;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="#0077b5" style="width: 24px; height: 24px; max-width: 24px;">
+                        <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.12 2.06 2.06 0 010 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/>
+                    </svg>
+                </a>
+
+                <a href="https://github.com/aPriyavarshini" target="_blank" rel="noopener" aria-label="GitHub" style="display: inline-flex; width: auto;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="#0077b5" style="width: 24px; height: 24px; max-width: 24px;">
+                    <path d="M12 .5C5.37.5 0 5.87 0 12.5c0 5.3 3.44 9.8 8.2 11.39.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 016 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.49 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.21.7.82.58A12 12 0 0024 12.5C24 5.87 18.63.5 12 .5z"/>
+                    </svg>
+                </a>
+
+                <a href="mailto:priyavarshinialagesan19@gmail.com" aria-label="Email" style="display: inline-flex; width: auto;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="#0077b5" style="width: 24px; height: 24px; max-width: 24px;">
+                    <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Priyavarshini A. All Rights Reserved.</span>
+      <span>Designed with purpose. Built with passion.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ---- Mobile menu ----
+  const menuToggle = document.getElementById("menuToggle");
+  const navLinks = document.getElementById("navLinks");
+  menuToggle.addEventListener("click", () => navLinks.classList.toggle("open"));
+  navLinks.querySelectorAll("a").forEach(a => a.addEventListener("click", () => navLinks.classList.remove("open")));
+
+  // ---- Contact form -> Google Sheets (Apps Script) ----
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwC_IkqXvgz9H4Mjbitp379VIeB7maat8PxaEs1-KDvj9BnYEMu8c_dONtIThdbx28P2g/exec";
+
+  const form = document.getElementById("contactForm");
+  const statusEl = document.getElementById("formStatus");
+  const submitBtn = document.getElementById("submitBtn");
+
+  function showSuccess() {
+    statusEl.textContent = "Thank you! Your message has been received.";
+    statusEl.className = "form-status ok";
+    form.reset();
+    submitBtn.disabled = false;
+  }
+
+  function showError() {
+    statusEl.textContent = "Something went wrong. Please try again.";
+    statusEl.className = "form-status err";
+    submitBtn.disabled = false;
+  }
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+
+    if (!name || !email) {
+      statusEl.textContent = "Please fill in your name and email.";
+      statusEl.className = "form-status err";
+      return;
+    }
+
+    statusEl.textContent = "Sending...";
+    statusEl.className = "form-status";
+    submitBtn.disabled = true;
+
+    const url = SCRIPT_URL + "?" + new URLSearchParams({ name, email, phone });
+
+    fetch(url, { method: "GET", mode: "no-cors" })
+      .then(() => showSuccess())
+      .catch(() => showError());
+  });
+</script>
+
+</body>
+</html>
